@@ -4,45 +4,47 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Team Tasks</title>
+  <title>Buildtech Team Tasks</title>
   <!-- Inline Web App Manifest -->
-  <link rel="manifest" href='data:application/manifest+json,{"name":"Team Tasks","short_name":"Tasks","start_url":".","display":"standalone","background_color":"#0f172a","theme_color":"#0f172a","icons":[{"src":"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2248%22 font-weight=%22bold%22 fill=%22white%22>TT</text></svg>","sizes":"192x192","type":"image/svg+xml"}]}' />
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Buildtech Team Tasks","short_name":"Tasks","start_url":".","display":"standalone","background_color":"#0f172a","theme_color":"#0f172a","icons":[{"src":"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2246%22 font-weight=%22bold%22 fill=%22white%22>BT</text></svg>","sizes":"192x192","type":"image/svg+xml"}]}' />
 
   <style>
     :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #ef4444;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+    }
+    body.light {
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --danger: #ef4444;
-      --success: #10b981;
-      --warn: #f59e0b;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f172a;
-        --card: #1e293b;
-        --text: #f8fafc;
-        --muted: #94a3b8;
-        --border: #334155;
-      }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 80px; }
     .container { max-width: 640px; margin: 0 auto; padding: 16px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 12px 0 18px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
-    h1 { font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 12px 0 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; gap: 8px; }
+    h1 { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
     .btn { background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 0.875rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .btn:hover { background: var(--primary-hover); }
     .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
     .btn-ghost:hover { background: var(--border); color: var(--text); }
-    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    .btn-success { background: var(--success-bg); color: var(--success); border: 1px solid rgba(16,185,129,0.35); }
+    .btn-success:hover { background: var(--success); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+    .btn-block { width: 100%; justify-content: center; margin-bottom: 12px; padding: 10px 14px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-    .auth-box { text-align: center; padding: 48px 20px; margin-top: 40px; }
-    .auth-box p { color: var(--muted); margin: 12px 0 24px; font-size: 0.95rem; }
+    .auth-box { text-align: center; padding: 44px 20px; margin-top: 32px; }
+    .auth-box p { color: var(--muted); margin: 12px 0 22px; font-size: 0.92rem; line-height: 1.5; }
+    .auth-footer { margin-top: 22px; font-size: 0.75rem; color: var(--muted); }
     .form-grid { display: grid; gap: 10px; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.9rem; }
@@ -50,52 +52,67 @@
     .filters { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 4px; }
     .chip { padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; white-space: nowrap; }
     .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .task-item { display: flex; align-items: flex-start; gap: 12px; }
-    .task-item input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; cursor: pointer; accent-color: var(--primary); }
+    .task-item { display: flex; flex-direction: column; gap: 10px; }
+    .task-top { display: flex; align-items: flex-start; gap: 10px; }
+    .task-top input[type="checkbox"] { width: 19px; height: 19px; margin-top: 2px; cursor: pointer; accent-color: var(--success); }
+    .task-top input[type="checkbox"]:disabled { cursor: not-allowed; opacity: 0.45; }
     .task-body { flex: 1; min-width: 0; }
     .task-title { font-weight: 600; font-size: 0.95rem; word-break: break-word; }
     .task-title.done { text-decoration: line-through; color: var(--muted); }
     .task-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; font-size: 0.75rem; color: var(--muted); align-items: center; }
+    .task-actions { display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--border); padding-top: 8px; }
     .badge { padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 0.72rem; }
-    .badge-high { background: #fee2e2; color: #b91c1c; }
-    .badge-normal { background: #dbeafe; color: #1d4ed8; }
-    .badge-low { background: #e2e8f0; color: #334155; }
+    .badge-high { background: rgba(239,68,68,0.18); color: #f87171; }
+    .badge-normal { background: rgba(37,99,235,0.18); color: #60a5fa; }
+    .badge-low { background: rgba(148,163,184,0.18); color: var(--muted); }
     .task-notes { font-size: 0.85rem; color: var(--muted); margin-top: 6px; white-space: pre-wrap; }
-    .delete-btn { background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; padding: 2px 6px; }
-    .delete-btn:hover { color: var(--danger); }
-    .user-bar { display: flex; align-items: center; gap: 8px; }
+    .user-bar { display: flex; align-items: center; gap: 6px; }
     .hidden { display: none !important; }
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 500; box-shadow: 0 4px 12px rgba(0,0,0,0.25); z-index: 99; }
-    .notif-banner { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.85rem; background: rgba(37, 99, 235, 0.1); border: 1px solid rgba(37, 99, 235, 0.3); }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; border: 1px solid #334155; padding: 10px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 500; box-shadow: 0 4px 12px rgba(0,0,0,0.35); z-index: 200; }
+    .notif-banner { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.84rem; background: rgba(37,99,235,0.12); border: 1px solid rgba(37,99,235,0.35); }
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 150; }
+    .modal { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; width: 100%; max-width: 420px; }
+    .modal h3 { font-size: 1.05rem; margin-bottom: 12px; }
+    .member-row { display: grid; grid-template-columns: 1fr; gap: 4px; margin-bottom: 12px; }
+    .member-row label { font-size: 0.75rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <h1>✅ Team Tasks</h1>
-      <div class="user-bar hidden" id="userBar">
-        <button class="btn btn-ghost btn-sm" id="btnNotify" title="Enable Push Notifications">🔔</button>
-        <button class="btn btn-ghost btn-sm" id="btnSignOut">Sign out</button>
+      <div class="user-bar">
+        <button class="btn btn-ghost btn-sm" id="btnTheme" title="Toggle Light/Dark">☀️</button>
+        <div class="user-bar hidden" id="userBar">
+          <button class="btn btn-ghost btn-sm" id="btnMembers" title="Edit Member Names">👥</button>
+          <button class="btn btn-ghost btn-sm" id="btnNotify" title="Enable Push Notifications">🔔</button>
+          <button class="btn btn-ghost btn-sm" id="btnSignOut">Sign out</button>
+        </div>
       </div>
     </header>
 
     <!-- Auth Screen -->
     <div id="authView" class="card auth-box">
-      <h2>Shared Task Hub</h2>
-      <p>Sign in with your approved Google account to view and manage team tasks.</p>
+      <h2>Buildtech Team Tasks</h2>
+      <p>Internal task and notification board for our team. Sign in with your approved Google account to continue.</p>
       <button class="btn" id="btnSignIn">Sign in with Google</button>
-      <p id="authError" style="color: var(--danger); margin-top: 16px; font-size: 0.85rem;"></p>
+      <p id="authError" style="color: var(--danger); margin-top: 14px; font-size: 0.85rem;"></p>
+      <div class="auth-footer">Private workspace · Powered by Firebase Authentication</div>
     </div>
 
     <!-- Main App -->
     <div id="appView" class="hidden">
       <div id="notifBanner" class="card notif-banner hidden">
-        <span>Enable push notifications to get alerts when tasks are assigned to you.</span>
+        <span>Enable push notifications for task assignments & updates.</span>
         <button class="btn btn-sm" id="btnBannerNotify">Enable</button>
       </div>
 
-      <!-- Add Task Form -->
-      <form id="taskForm" class="card form-grid">
+      <!-- Collapsible Add Task Toggle -->
+      <button type="button" class="btn btn-block" id="btnToggleAdd">+ New Task</button>
+
+      <!-- Add Task Form (Collapsed by default) -->
+      <form id="taskForm" class="card form-grid hidden">
         <input type="text" id="tTitle" placeholder="What needs to be done?" required />
         <div class="row">
           <select id="tAssignee" required></select>
@@ -107,21 +124,35 @@
             <option value="high">High Priority</option>
             <option value="low">Low Priority</option>
           </select>
-          <button type="submit" class="btn" style="justify-content: center;">+ Add Task</button>
+          <button type="submit" class="btn" style="justify-content: center;">Save Task</button>
         </div>
         <textarea id="tNotes" rows="2" placeholder="Optional notes / site details..."></textarea>
       </form>
 
-      <!-- Filters -->
+      <!-- Filters (Default: Assigned to Me) -->
       <div class="filters">
-        <button class="chip active" data-filter="open">Open</button>
-        <button class="chip" data-filter="mine">Assigned to Me</button>
-        <button class="chip" data-filter="done">Completed</button>
+        <button class="chip active" data-filter="mine">Assigned to Me</button>
+        <button class="chip" data-filter="open">Open</button>
+        <button class="chip" data-filter="done">Closed</button>
         <button class="chip" data-filter="all">All</button>
       </div>
 
       <!-- Task List -->
       <div id="taskList"></div>
+    </div>
+  </div>
+
+  <!-- Edit Member Names Modal -->
+  <div id="membersModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3>Edit Member Names</h3>
+      <form id="membersForm">
+        <div id="membersInputs"></div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCloseMembers">Cancel</button>
+          <button type="submit" class="btn btn-sm">Save Names</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -137,7 +168,7 @@
     // =========================================================
     // 1. PASTE YOUR FIREBASE CONFIG & VAPID KEY HERE
     // =========================================================
-   const firebaseConfig = {
+    const firebaseConfig = {
   apiKey: "AIzaSyBtHs4g-tKVKs-pUnYXvGo2PCFWE5BY7mg",
   authDomain: "tasks-5a144.firebaseapp.com",
   projectId: "tasks-5a144",
@@ -146,28 +177,31 @@
   appId: "1:240470566454:web:5f1738f034fd214bdd1a97"
 };
 
-    const VAPID_KEY = "BM-w9lyCDVRqsVf7Yw9x4fQxZ5igfm1iiZRX46qDRD42qSAIZ4UPIYPsfSo8KBUDzz3DQvGe57QOc4yi1AteieQ";
+    const VAPID_KEY = "YOUR_WEB_PUSH_VAPID_KEY";
 
-    // 2. ALLOWED TEAM MEMBERS (2-4 people)
-    const TEAM = [
-      { name: "Hemal", email: "theonlyhemal@gmail.com" },
-      { name: "Member 2", email: "tallerated@gmail.com" },
-      { name: "Member 3", email: "member3@example.com" }
+    // 2. ALLOWED TEAM EMAILS & DEFAULT NAMES (Names are editable inside the app!)
+    const DEFAULT_TEAM = [
+      { email: "hemal@example.com", name: "Hemal" },
+      { email: "member2@example.com", name: "Member 2" },
+      { email: "member3@example.com", name: "Member 3" }
     ];
-    const ALLOWED_EMAILS = TEAM.map(m => m.email.toLowerCase());
+    const ALLOWED_EMAILS = DEFAULT_TEAM.map(m => m.email.toLowerCase());
     // =========================================================
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
     let messaging = null;
-    try { messaging = getMessaging(app); } catch (e) { console.warn("FCM unsupported in this browser:", e); }
+    try { messaging = getMessaging(app); } catch (e) { console.warn("FCM unsupported:", e); }
 
     const $ = id => document.getElementById(id);
     let currentUser = null;
     let allTasks = [];
-    let currentFilter = "open";
+    let currentFilter = "mine";
     let unsubscribeTasks = null;
+    let unsubscribeTeam = null;
+    let memberNames = {};
+    DEFAULT_TEAM.forEach(m => { memberNames[m.email.toLowerCase()] = m.name; });
 
     function showToast(msg) {
       const el = $("toast");
@@ -176,13 +210,72 @@
       setTimeout(() => el.classList.add("hidden"), 2800);
     }
 
-    // Populate assignee dropdown
-    const assigneeSelect = $("tAssignee");
-    TEAM.forEach(m => {
-      const opt = document.createElement("option");
-      opt.value = m.email.toLowerCase();
-      opt.textContent = `Assign: ${m.name}`;
-      assigneeSelect.appendChild(opt);
+    // Theme toggle
+    if (localStorage.getItem("bt_theme") === "light") document.body.classList.add("light");
+    $("btnTheme").addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      localStorage.setItem("bt_theme", document.body.classList.contains("light") ? "light" : "dark");
+    });
+
+    // Toggle collapsible Add Task form
+    function setAddFormOpen(isOpen) {
+      $("taskForm").classList.toggle("hidden", !isOpen);
+      $("btnToggleAdd").textContent = isOpen ? "− Hide New Task" : "+ New Task";
+      $("btnToggleAdd").classList.toggle("btn-ghost", isOpen);
+      if (isOpen) $("tTitle").focus();
+    }
+    $("btnToggleAdd").addEventListener("click", () => {
+      const isCurrentlyHidden = $("taskForm").classList.contains("hidden");
+      setAddFormOpen(isCurrentlyHidden);
+    });
+
+    function getMemberName(email) {
+      const key = (email || "").toLowerCase();
+      return memberNames[key] || email;
+    }
+
+    function refreshAssigneeDropdown() {
+      const sel = $("tAssignee");
+      const prev = sel.value;
+      sel.innerHTML = "";
+      ALLOWED_EMAILS.forEach(email => {
+        const opt = document.createElement("option");
+        opt.value = email;
+        opt.textContent = `Assign: ${getMemberName(email)}`;
+        sel.appendChild(opt);
+      });
+      if (prev && ALLOWED_EMAILS.includes(prev)) sel.value = prev;
+    }
+    refreshAssigneeDropdown();
+
+    // Edit Member Names Modal
+    $("btnMembers").addEventListener("click", () => {
+      const container = $("membersInputs");
+      container.innerHTML = "";
+      ALLOWED_EMAILS.forEach(email => {
+        const row = document.createElement("div");
+        row.className = "member-row";
+        row.innerHTML = `
+          <label>${escapeHtml(email)}</label>
+          <input type="text" data-email="${escapeHtml(email)}" value="${escapeHtml(getMemberName(email))}" required />
+        `;
+        container.appendChild(row);
+      });
+      $("membersModal").classList.remove("hidden");
+    });
+
+    $("btnCloseMembers").addEventListener("click", () => $("membersModal").classList.add("hidden"));
+
+    $("membersForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const updated = {};
+      $("membersInputs").querySelectorAll("input[data-email]").forEach(inp => {
+        const email = inp.dataset.email.toLowerCase();
+        updated[email] = inp.value.trim() || email;
+      });
+      await setDoc(doc(db, "settings", "team"), { names: updated, updatedAt: serverTimestamp() }, { merge: true });
+      $("membersModal").classList.add("hidden");
+      showToast("Member names saved");
     });
 
     // Auth Handlers
@@ -211,6 +304,7 @@
         if ("Notification" in window && Notification.permission === "default") {
           $("notifBanner").classList.remove("hidden");
         }
+        subscribeTeam();
         subscribeTasks();
         setupForegroundFCM();
       } else {
@@ -218,8 +312,23 @@
         $("appView").classList.add("hidden");
         $("userBar").classList.add("hidden");
         if (unsubscribeTasks) unsubscribeTasks();
+        if (unsubscribeTeam) unsubscribeTeam();
       }
     });
+
+    // Subscribe to Editable Team Names
+    function subscribeTeam() {
+      unsubscribeTeam = onSnapshot(doc(db, "settings", "team"), snap => {
+        if (snap.exists() && snap.data().names) {
+          const data = snap.data().names;
+          ALLOWED_EMAILS.forEach(email => {
+            if (data[email]) memberNames[email] = data[email];
+          });
+          refreshAssigneeDropdown();
+          renderTasks();
+        }
+      });
+    }
 
     // FCM Push Notification Registration
     async function enableNotifications() {
@@ -238,7 +347,7 @@
         if (token && currentUser) {
           await setDoc(doc(db, "users", currentUser.email.toLowerCase()), {
             email: currentUser.email.toLowerCase(),
-            name: currentUser.displayName || currentUser.email,
+            name: getMemberName(currentUser.email),
             fcmToken: token,
             updatedAt: serverTimestamp()
           }, { merge: true });
@@ -263,7 +372,7 @@
       });
     }
 
-    // Real-time Firestore Listener
+    // Real-time Firestore Tasks Listener
     function subscribeTasks() {
       const q = query(collection(db, "tasks"), orderBy("createdAt", "desc"));
       unsubscribeTasks = onSnapshot(q, snapshot => {
@@ -287,10 +396,13 @@
         notes: $("tNotes").value.trim(),
         status: "open",
         createdBy: currentUser.email.toLowerCase(),
+        closedBy: null,
+        closedAt: null,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp()
       });
       $("taskForm").reset();
+      setAddFormOpen(false);
       showToast("Task added");
     });
 
@@ -304,9 +416,14 @@
       });
     });
 
-    function getMemberName(email) {
-      const m = TEAM.find(t => t.email.toLowerCase() === (email || "").toLowerCase());
-      return m ? m.name : email;
+    async function toggleTaskStatus(task, markDone) {
+      await updateDoc(doc(db, "tasks", task.id), {
+        status: markDone ? "done" : "open",
+        closedBy: markDone ? currentUser.email.toLowerCase() : null,
+        closedAt: markDone ? serverTimestamp() : null,
+        updatedAt: serverTimestamp()
+      });
+      showToast(markDone ? "Task closed" : "Task reopened");
     }
 
     function renderTasks() {
@@ -329,32 +446,41 @@
         const card = document.createElement("div");
         card.className = "card task-item";
         const isDone = t.status === "done";
+        const canClose = (t.assignedTo === myEmail) || (t.createdBy === myEmail);
         const badgeClass = t.priority === "high" ? "badge-high" : t.priority === "low" ? "badge-low" : "badge-normal";
 
         card.innerHTML = `
-          <input type="checkbox" ${isDone ? "checked" : ""} />
-          <div class="task-body">
-            <div class="task-title ${isDone ? "done" : ""}">${escapeHtml(t.title)}</div>
-            <div class="task-meta">
-              <span class="badge ${badgeClass}">${t.priority}</span>
-              <span>👤 ${escapeHtml(getMemberName(t.assignedTo))}</span>
-              ${t.dueDate ? `<span>📅 ${escapeHtml(t.dueDate)}</span>` : ""}
+          <div class="task-top">
+            <input type="checkbox" ${isDone ? "checked" : ""} ${canClose ? "" : "disabled"} title="${canClose ? 'Close/Reopen task' : 'Only assignee or creator can close'}" />
+            <div class="task-body">
+              <div class="task-title ${isDone ? "done" : ""}">${escapeHtml(t.title)}</div>
+              <div class="task-meta">
+                <span class="badge ${badgeClass}">${t.priority}</span>
+                <span>👤 ${escapeHtml(getMemberName(t.assignedTo))}</span>
+                ${t.dueDate ? `<span>📅 ${escapeHtml(t.dueDate)}</span>` : ""}
+                ${isDone && t.closedBy ? `<span>✅ Closed by ${escapeHtml(getMemberName(t.closedBy))}</span>` : ""}
+              </div>
+              ${t.notes ? `<div class="task-notes">${escapeHtml(t.notes)}</div>` : ""}
             </div>
-            ${t.notes ? `<div class="task-notes">${escapeHtml(t.notes)}</div>` : ""}
           </div>
-          <button class="delete-btn" title="Delete">✕</button>
+          <div class="task-actions">
+            ${canClose
+              ? `<button class="btn ${isDone ? 'btn-ghost' : 'btn-success'} btn-sm toggle-btn">${isDone ? 'Reopen' : '✓ Close Task'}</button>`
+              : `<span style="font-size:0.75rem;color:var(--muted);align-self:center;margin-right:auto;">Assigned to ${escapeHtml(getMemberName(t.assignedTo))}</span>`
+            }
+            <button class="btn btn-ghost btn-sm delete-btn" style="color:var(--danger);">Delete</button>
+          </div>
         `;
 
-        card.querySelector('input[type="checkbox"]').addEventListener("change", async ev => {
-          await updateDoc(doc(db, "tasks", t.id), {
-            status: ev.target.checked ? "done" : "open",
-            updatedAt: serverTimestamp()
-          });
-        });
+        if (canClose) {
+          card.querySelector('input[type="checkbox"]').addEventListener("change", ev => toggleTaskStatus(t, ev.target.checked));
+          card.querySelector(".toggle-btn").addEventListener("click", () => toggleTaskStatus(t, !isDone));
+        }
 
         card.querySelector(".delete-btn").addEventListener("click", async () => {
           if (confirm("Delete this task?")) {
             await deleteDoc(doc(db, "tasks", t.id));
+            showToast("Task deleted");
           }
         });
 
